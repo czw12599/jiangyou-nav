@@ -1,1 +1,174 @@
-{"categories":[{"links":[{"color":"#e8762d","desc":"教程 · 工具 · 折腾记录","mark":"酱","name":"酱油大叔博客","url":"https://blog.dbyy.ccwu.cc"},{"color":"#fb7299","desc":"酱油大叔style 的视频","mark":"哔","name":"B站主页","url":"https://space.bilibili.com/189809489"},{"color":"#24292f","desc":"我的代码仓库","mark":"G","name":"GitHub","url":"https://github.com/czw12599"},{"color":"#8a5a2b","desc":"写文章 · 发视频","mark":"写","name":"博客后台","url":"https://blog.dbyy.ccwu.cc/admin/"}],"name":"我的站点"},{"links":[{"color":"#fb7299","desc":"视频 · 番剧 · 直播","mark":"哔","name":"哔哩哔哩","url":"https://www.bilibili.com"},{"color":"#ff0000","desc":"全球视频平台","mark":"Y","name":"YouTube","url":"https://www.youtube.com"},{"color":"#161823","desc":"短视频 · 直播","mark":"抖","name":"抖音","url":"https://www.douyin.com"},{"color":"#ff4906","desc":"短视频 · 直播","mark":"快","name":"快手","url":"https://www.kuaishou.com"}],"name":"视频娱乐"},{"links":[{"color":"#000000","desc":"AI 生成歌曲","mark":"S","name":"Suno","url":"https://suno.com"},{"color":"#325ab4","desc":"AI 图片 · 视频","mark":"即","name":"即梦","url":"https://jimeng.jianying.com"},{"color":"#10a37f","desc":"对话 · 写作 · 编程","mark":"C","name":"ChatGPT","url":"https://chatgpt.com"},{"color":"#2e6ff2","desc":"字节的 AI 助手","mark":"豆","name":"豆包","url":"https://www.doubao.com"}],"name":"AI 工具"},{"links":[{"color":"#f6821f","desc":"网站托管 · 域名","mark":"C","name":"Cloudflare","url":"https://dash.cloudflare.com"},{"color":"#ff8b00","desc":"安卓安装包下载","mark":"A","name":"APKMirror","url":"https://www.apkmirror.com"},{"color":"#5b8def","desc":"格式转换 · 小工具","mark":"具","name":"在线工具集","url":"https://tool.lu"},{"color":"#00b578","desc":"大文件临时传输","mark":"牛","name":"奶牛快传","url":"https://cowtransfer.com"}],"name":"常用工具"},{"links":[{"color":"#0066ff","desc":"问答 · 文章","mark":"知","name":"知乎","url":"https://www.zhihu.com"},{"color":"#e6162d","desc":"热点 · 资讯","mark":"微","name":"微博","url":"https://weibo.com"},{"color":"#334155","desc":"程序员社区","mark":"V","name":"V2EX","url":"https://www.v2ex.com"},{"color":"#1c7ed6","desc":"技术社区 · 福利","mark":"L","name":"LINUX DO","url":"https://linux.do"}],"name":"资讯社区"}]}
+{
+  "categories": [
+    {
+      "links": [
+        {
+          "color": "#e8762d",
+          "desc": "教程 · 工具 · 折腾记录",
+          "mark": "酱",
+          "name": "酱油大叔博客",
+          "url": "https://blog.dbyy.ccwu.cc"
+        },
+        {
+          "color": "#fb7299",
+          "desc": "酱油大叔style 的视频",
+          "mark": "哔",
+          "name": "B站主页",
+          "url": "https://space.bilibili.com/189809489"
+        },
+        {
+          "color": "#24292f",
+          "desc": "我的代码仓库",
+          "mark": "G",
+          "name": "GitHub",
+          "url": "https://github.com/czw12599"
+        },
+        {
+          "color": "#8a5a2b",
+          "desc": "写文章 · 发视频",
+          "mark": "写",
+          "name": "博客后台",
+          "url": "https://blog.dbyy.ccwu.cc/admin/"
+        }
+      ],
+      "name": "我的站点"
+    },
+    {
+      "links": [
+        {
+          "color": "#ff0000",
+          "desc": "全球视频平台",
+          "mark": "Y",
+          "name": "YouTube",
+          "url": "https://www.youtube.com"
+        },
+        {
+          "color": "#161823",
+          "desc": "短视频 · 直播",
+          "mark": "抖",
+          "name": "抖音",
+          "url": "https://www.douyin.com"
+        },
+        {
+          "color": "#ff4906",
+          "desc": "短视频 · 直播",
+          "mark": "快",
+          "name": "快手",
+          "url": "https://www.kuaishou.com"
+        }
+      ],
+      "name": "视频娱乐"
+    },
+    {
+      "links": [
+        {
+          "color": "#000000",
+          "desc": "AI 生成歌曲",
+          "mark": "S",
+          "name": "Suno",
+          "url": "https://suno.com"
+        },
+        {
+          "color": "#325ab4",
+          "desc": "AI 图片 · 视频",
+          "mark": "即",
+          "name": "即梦",
+          "url": "https://jimeng.jianying.com"
+        },
+        {
+          "color": "#10a37f",
+          "desc": "对话 · 写作 · 编程",
+          "mark": "C",
+          "name": "ChatGPT",
+          "url": "https://chatgpt.com"
+        },
+        {
+          "color": "#2e6ff2",
+          "desc": "字节的 AI 助手",
+          "mark": "豆",
+          "name": "豆包",
+          "url": "https://www.doubao.com"
+        }
+      ],
+      "name": "AI 工具"
+    },
+    {
+      "links": [
+        {
+          "color": "#f6821f",
+          "desc": "网站托管 · 域名",
+          "mark": "C",
+          "name": "Cloudflare",
+          "url": "https://dash.cloudflare.com"
+        },
+        {
+          "color": "#ff8b00",
+          "desc": "安卓安装包下载",
+          "mark": "A",
+          "name": "APKMirror",
+          "url": "https://www.apkmirror.com"
+        },
+        {
+          "color": "#5b8def",
+          "desc": "格式转换 · 小工具",
+          "mark": "具",
+          "name": "在线工具集",
+          "url": "https://tool.lu"
+        },
+        {
+          "color": "#00b578",
+          "desc": "大文件临时传输",
+          "mark": "牛",
+          "name": "奶牛快传",
+          "url": "https://cowtransfer.com"
+        }
+      ],
+      "name": "常用工具"
+    },
+    {
+      "links": [
+        {
+          "color": "#0066ff",
+          "desc": "问答 · 文章",
+          "mark": "知",
+          "name": "知乎",
+          "url": "https://www.zhihu.com"
+        },
+        {
+          "color": "#e6162d",
+          "desc": "热点 · 资讯",
+          "mark": "微",
+          "name": "微博",
+          "url": "https://weibo.com"
+        },
+        {
+          "color": "#334155",
+          "desc": "程序员社区",
+          "mark": "V",
+          "name": "V2EX",
+          "url": "https://www.v2ex.com"
+        },
+        {
+          "color": "#1c7ed6",
+          "desc": "技术社区 · 福利",
+          "mark": "L",
+          "name": "LINUX DO",
+          "url": "https://linux.do"
+        }
+      ],
+      "name": "资讯社区"
+    },
+    {
+      "name": "搜索",
+      "links": [
+        {
+          "name": "百度",
+          "url": "https://www.baidu.com",
+          "desc": "搜索",
+          "mark": "百",
+          "color": "#fb7299"
+        }
+      ]
+    }
+  ]
+}
