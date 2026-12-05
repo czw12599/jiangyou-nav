@@ -55,6 +55,13 @@
           "desc": "",
           "mark": "",
           "color": "#e8762d"
+        },
+        {
+          "name": "TikTok",
+          "url": "https://www.tiktok.com",
+          "desc": "",
+          "mark": "",
+          "color": "#e8762d"
         }
       ],
       "name": "视频娱乐"
