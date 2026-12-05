@@ -114,13 +114,6 @@
     {
       "links": [
         {
-          "color": "#0066ff",
-          "desc": "问答 · 文章",
-          "mark": "知",
-          "name": "知乎",
-          "url": "https://www.zhihu.com"
-        },
-        {
           "color": "#334155",
           "desc": "程序员社区",
           "mark": "V",
