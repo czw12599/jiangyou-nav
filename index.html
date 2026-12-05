@@ -9,27 +9,54 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; background: #faf6ef; color: #3a2f22; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
-  header { text-align: center; padding: 54px 0 8px; }
+  header { text-align: center; padding: 54px 0 8px; position: relative; }
   header h1 { margin: 0; font-size: 40px; letter-spacing: 2px; color: #b3541e; }
   header p { margin: 10px 0 0; color: #8a7757; font-size: 15px; }
+  #editToggle { position: absolute; right: 0; top: 58px; border: 1px solid #e3d5bd; background: #fff; color: #7a6a52; border-radius: 999px; padding: 7px 18px; font-size: 14px; cursor: pointer; }
+  #editToggle.on { background: #e8762d; border-color: #e8762d; color: #fff; }
   .search { max-width: 640px; margin: 30px auto 6px; }
   .engines { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
   .engines button { border: 1px solid #e3d5bd; background: #fff; color: #7a6a52; border-radius: 999px; padding: 6px 16px; font-size: 14px; cursor: pointer; }
   .engines button.on { background: #e8762d; border-color: #e8762d; color: #fff; }
   .bar { display: flex; background: #fff; border: 2px solid #e8762d; border-radius: 999px; overflow: hidden; box-shadow: 0 6px 18px rgba(232,118,45,.15); }
-  .bar input { flex: 1; border: 0; outline: 0; padding: 14px 20px; font-size: 16px; background: transparent; color: #3a2f22; }
+  .bar input { flex: 1; border: 0; outline: 0; padding: 14px 20px; font-size: 16px; background: transparent; color: #3a2f22; min-width: 0; }
   .bar button { border: 0; background: #e8762d; color: #fff; padding: 0 30px; font-size: 16px; cursor: pointer; }
   section { margin: 38px 0 0; }
   section h2 { font-size: 19px; margin: 0 0 14px; padding-left: 10px; border-left: 4px solid #e8762d; color: #5a4632; }
+  section h2 .delcat { margin-left: 10px; font-size: 13px; color: #c0392b; background: none; border: 1px solid #e5b4ae; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; }
-  .card { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #eee1cb; border-radius: 14px; padding: 14px 16px; text-decoration: none; color: inherit; transition: transform .12s, box-shadow .12s; }
+  .card { position: relative; display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #eee1cb; border-radius: 14px; padding: 14px 16px; text-decoration: none; color: inherit; transition: transform .12s, box-shadow .12s; }
   .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(120, 84, 30, .12); }
+  body.editing .card:hover { transform: none; box-shadow: none; }
   .tile { flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #fff; }
   .card b { display: block; font-size: 16px; margin-bottom: 2px; }
   .card span { display: block; font-size: 13px; color: #97835f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .ops { position: absolute; top: 6px; right: 8px; display: none; gap: 6px; }
+  body.editing .card .ops { display: flex; }
+  .card .ops button { border: 1px solid #e3d5bd; background: #fff; border-radius: 8px; font-size: 12px; padding: 3px 9px; cursor: pointer; color: #7a6a52; }
+  .card .ops button.del { color: #c0392b; border-color: #e5b4ae; }
+  #panel { display: none; background: #fff; border: 1px solid #eee1cb; border-radius: 14px; padding: 18px; margin-top: 26px; }
+  body.editing #panel { display: block; }
+  #panel h3 { margin: 0 0 12px; font-size: 16px; color: #5a4632; }
+  #panel .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  #panel input[type=text], #panel select { border: 1px solid #e3d5bd; border-radius: 10px; padding: 9px 12px; font-size: 14px; background: #fffdf8; color: #3a2f22; }
+  #panel input.grow { flex: 1; min-width: 160px; }
+  #panel .colors { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  #panel .colors i { width: 22px; height: 22px; border-radius: 7px; cursor: pointer; border: 2px solid transparent; }
+  #panel .colors i.on { border-color: #3a2f22; }
+  #panel button.act { border: 0; background: #e8762d; color: #fff; border-radius: 999px; padding: 9px 22px; font-size: 14px; cursor: pointer; }
+  #panel button.ghost { border: 1px solid #e3d5bd; background: #fff; color: #7a6a52; border-radius: 999px; padding: 9px 18px; font-size: 14px; cursor: pointer; }
+  #saveBar { display: none; margin-top: 16px; gap: 10px; align-items: center; flex-wrap: wrap; }
+  body.editing #saveBar { display: flex; }
+  #saveBar button { border: 0; background: #1c7ed6; color: #fff; border-radius: 999px; padding: 11px 26px; font-size: 15px; cursor: pointer; }
+  #saveMsg { font-size: 14px; color: #2b8a3e; }
+  #tokenRow { display: none; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
+  #tokenRow input { flex: 1; min-width: 260px; border: 1px solid #e3d5bd; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+  #tokenRow button { border: 0; background: #5a4632; color: #fff; border-radius: 999px; padding: 9px 20px; font-size: 14px; cursor: pointer; }
+  .hint { font-size: 13px; color: #97835f; margin-top: 8px; }
   footer { text-align: center; color: #a08b64; font-size: 13px; padding: 46px 0 34px; }
   footer a { color: #b3541e; text-decoration: none; }
-  @media (max-width: 560px) { header h1 { font-size: 32px; } .bar button { padding: 0 20px; } }
+  @media (max-width: 560px) { header h1 { font-size: 32px; } .bar button { padding: 0 20px; } #editToggle { top: 14px; } }
 </style>
 </head>
 <body>
@@ -37,6 +64,7 @@
   <header>
     <h1>酱油导航</h1>
     <p>换个角度，你会发现不一样的风景 —— 常用站点，一站直达</p>
+    <button id="editToggle">编辑</button>
   </header>
 
   <div class="search">
@@ -53,59 +81,82 @@
     </div>
   </div>
 
-  <section>
-    <h2>我的站点</h2>
-    <div class="grid">
-      <a class="card" href="https://blog.dbyy.ccwu.cc"><div class="tile" style="background:#e8762d">酱</div><div><b>酱油大叔博客</b><span>教程 · 工具 · 折腾记录</span></div></a>
-      <a class="card" href="https://space.bilibili.com/189809489"><div class="tile" style="background:#fb7299">哔</div><div><b>B站主页</b><span>酱油大叔style 的视频</span></div></a>
-      <a class="card" href="https://github.com/czw12599"><div class="tile" style="background:#24292f">G</div><div><b>GitHub</b><span>我的代码仓库</span></div></a>
-      <a class="card" href="https://blog.dbyy.ccwu.cc/admin/"><div class="tile" style="background:#8a5a2b">写</div><div><b>博客后台</b><span>写文章 · 发视频</span></div></a>
+  <div id="panel">
+    <h3 id="formTitle">添加链接</h3>
+    <div class="row">
+      <input type="text" id="fName" placeholder="名称，如：哔哩哔哩" style="width:170px">
+      <input type="text" id="fUrl" class="grow" placeholder="网址，如：https://www.bilibili.com">
     </div>
-  </section>
+    <div class="row">
+      <input type="text" id="fDesc" class="grow" placeholder="一句话简介（可不填）">
+      <input type="text" id="fMark" placeholder="图标字（1个字，可不填）" style="width:170px">
+    </div>
+    <div class="row">
+      <select id="fCat"></select>
+      <input type="text" id="fNewCat" placeholder="或输入新分类名" style="width:170px">
+      <div class="colors" id="fColors"></div>
+    </div>
+    <div class="row">
+      <button class="act" id="fSave">添加到列表</button>
+      <button class="ghost" id="fCancel" style="display:none">取消修改</button>
+    </div>
+    <div class="hint">先在这里把要改的都改好，最后点页面下方的「保存到网站」才真正生效。</div>
+    <div id="tokenRow">
+      <input type="password" id="fToken" placeholder="粘贴 GitHub 令牌（只保存在你这个浏览器里）">
+      <button id="fTokenSave">保存令牌</button>
+    </div>
+  </div>
 
-  <section>
-    <h2>视频娱乐</h2>
-    <div class="grid">
-      <a class="card" href="https://www.bilibili.com"><div class="tile" style="background:#fb7299">哔</div><div><b>哔哩哔哩</b><span>视频 · 番剧 · 直播</span></div></a>
-      <a class="card" href="https://www.youtube.com"><div class="tile" style="background:#ff0000">Y</div><div><b>YouTube</b><span>全球视频平台</span></div></a>
-      <a class="card" href="https://www.douyin.com"><div class="tile" style="background:#161823">抖</div><div><b>抖音</b><span>短视频 · 直播</span></div></a>
-      <a class="card" href="https://www.kuaishou.com"><div class="tile" style="background:#ff4906">快</div><div><b>快手</b><span>短视频 · 直播</span></div></a>
-    </div>
-  </section>
+  <main id="cats"></main>
 
-  <section>
-    <h2>AI 工具</h2>
-    <div class="grid">
-      <a class="card" href="https://suno.com"><div class="tile" style="background:#000000">S</div><div><b>Suno</b><span>AI 生成歌曲</span></div></a>
-      <a class="card" href="https://jimeng.jianying.com"><div class="tile" style="background:#325ab4">即</div><div><b>即梦</b><span>AI 图片 · 视频</span></div></a>
-      <a class="card" href="https://chatgpt.com"><div class="tile" style="background:#10a37f">C</div><div><b>ChatGPT</b><span>对话 · 写作 · 编程</span></div></a>
-      <a class="card" href="https://www.doubao.com"><div class="tile" style="background:#2e6ff2">豆</div><div><b>豆包</b><span>字节的 AI 助手</span></div></a>
-    </div>
-  </section>
-
-  <section>
-    <h2>常用工具</h2>
-    <div class="grid">
-      <a class="card" href="https://dash.cloudflare.com"><div class="tile" style="background:#f6821f">C</div><div><b>Cloudflare</b><span>网站托管 · 域名</span></div></a>
-      <a class="card" href="https://www.apkmirror.com"><div class="tile" style="background:#ff8b00">A</div><div><b>APKMirror</b><span>安卓安装包下载</span></div></a>
-      <a class="card" href="https://tool.lu"><div class="tile" style="background:#5b8def">具</div><div><b>在线工具集</b><span>格式转换 · 小工具</span></div></a>
-      <a class="card" href="https://cowtransfer.com"><div class="tile" style="background:#00b578">牛</div><div><b>奶牛快传</b><span>大文件临时传输</span></div></a>
-    </div>
-  </section>
-
-  <section>
-    <h2>资讯社区</h2>
-    <div class="grid">
-      <a class="card" href="https://www.zhihu.com"><div class="tile" style="background:#0066ff">知</div><div><b>知乎</b><span>问答 · 文章</span></div></a>
-      <a class="card" href="https://weibo.com"><div class="tile" style="background:#e6162d">微</div><div><b>微博</b><span>热点 · 资讯</span></div></a>
-      <a class="card" href="https://www.v2ex.com"><div class="tile" style="background:#334155">V</div><div><b>V2EX</b><span>程序员社区</span></div></a>
-      <a class="card" href="https://linux.do"><div class="tile" style="background:#1c7ed6">L</div><div><b>LINUX DO</b><span>技术社区 · 福利</span></div></a>
-    </div>
-  </section>
+  <div id="saveBar">
+    <button id="saveSite">保存到网站</button>
+    <span id="saveMsg"></span>
+  </div>
 
   <footer>© 2026 <a href="https://blog.dbyy.ccwu.cc">酱油大叔</a> · 酱油导航</footer>
 </div>
 <script>
+  var REPO = 'czw12599/jiangyou-nav';
+  var data = { categories: [] };
+  var editing = false;
+  var editIdx = null; // [catIdx, linkIdx] 正在修改的链接
+  var curColor = '#e8762d';
+  var PALETTE = ['#e8762d','#fb7299','#ff0000','#161823','#ff4906','#325ab4','#10a37f','#2e6ff2','#f6821f','#ff8b00','#5b8def','#00b578','#0066ff','#e6162d','#334155','#1c7ed6','#8a5a2b','#24292f'];
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function render() {
+    var main = document.getElementById('cats');
+    var html = '';
+    data.categories.forEach(function (cat, ci) {
+      html += '<section><h2>' + esc(cat.name);
+      if (editing) html += '<button class="delcat" data-delcat="' + ci + '">删除分类</button>';
+      html += '</h2><div class="grid">';
+      cat.links.forEach(function (l, li) {
+        var mark = l.mark || (l.name ? l.name.charAt(0) : '?');
+        html += '<a class="card" href="' + esc(l.url) + '" data-ci="' + ci + '" data-li="' + li + '">'
+          + '<div class="tile" style="background:' + esc(l.color || '#e8762d') + '">' + esc(mark) + '</div>'
+          + '<div><b>' + esc(l.name) + '</b><span>' + esc(l.desc || '') + '</span></div>'
+          + '<span class="ops"><button data-act="edit">改</button><button data-act="del" class="del">删</button></span></a>';
+      });
+      html += '</div></section>';
+    });
+    main.innerHTML = html || '<p style="text-align:center;color:#97835f;margin-top:40px">还没有链接，点右上角「编辑」添加。</p>';
+    var sel = document.getElementById('fCat');
+    sel.innerHTML = data.categories.map(function (c, i) { return '<option value="' + i + '">' + esc(c.name) + '</option>'; }).join('');
+  }
+
+  function renderColors() {
+    document.getElementById('fColors').innerHTML = PALETTE.map(function (c) {
+      return '<i data-c="' + c + '" style="background:' + c + '"' + (c === curColor ? ' class="on"' : '') + '></i>';
+    }).join('');
+  }
+
+  fetch('links.json').then(function (r) { return r.json(); }).then(function (j) { data = j; render(); renderColors(); })
+    .catch(function () { document.getElementById('cats').innerHTML = '<p style="text-align:center;color:#c0392b;margin-top:40px">链接数据加载失败，请刷新重试。</p>'; });
+
+  // 搜索
   var engine = 'https://www.baidu.com/s?wd=';
   document.getElementById('engines').addEventListener('click', function (e) {
     if (e.target.tagName !== 'BUTTON') return;
@@ -121,6 +172,156 @@
   }
   document.getElementById('go').addEventListener('click', go);
   document.getElementById('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+
+  // 编辑模式
+  var toggle = document.getElementById('editToggle');
+  toggle.addEventListener('click', function () {
+    editing = !editing;
+    document.body.classList.toggle('editing', editing);
+    toggle.classList.toggle('on', editing);
+    toggle.textContent = editing ? '完成' : '编辑';
+    cancelEdit();
+    render();
+  });
+
+  document.getElementById('cats').addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    var delcat = e.target.getAttribute && e.target.getAttribute('data-delcat');
+    if (editing && delcat !== null && delcat !== undefined && e.target.classList.contains('delcat')) {
+      var ci = parseInt(delcat, 10);
+      if (confirm('删除分类「' + data.categories[ci].name + '」和它下面的全部链接？')) {
+        data.categories.splice(ci, 1); cancelEdit(); render();
+      }
+      return;
+    }
+    if (!card) return;
+    if (editing) {
+      e.preventDefault();
+      var ci2 = parseInt(card.getAttribute('data-ci'), 10);
+      var li2 = parseInt(card.getAttribute('data-li'), 10);
+      var act = e.target.getAttribute && e.target.getAttribute('data-act');
+      if (act === 'del') {
+        if (confirm('删除链接「' + data.categories[ci2].links[li2].name + '」？')) {
+          data.categories[ci2].links.splice(li2, 1); cancelEdit(); render();
+        }
+      } else if (act === 'edit') {
+        startEdit(ci2, li2);
+      }
+    }
+  });
+
+  function startEdit(ci, li) {
+    var l = data.categories[ci].links[li];
+    editIdx = [ci, li];
+    document.getElementById('formTitle').textContent = '修改链接';
+    document.getElementById('fName').value = l.name || '';
+    document.getElementById('fUrl').value = l.url || '';
+    document.getElementById('fDesc').value = l.desc || '';
+    document.getElementById('fMark').value = l.mark || '';
+    document.getElementById('fCat').value = String(ci);
+    document.getElementById('fNewCat').value = '';
+    curColor = l.color || '#e8762d';
+    renderColors();
+    document.getElementById('fSave').textContent = '保存修改';
+    document.getElementById('fCancel').style.display = '';
+    document.getElementById('panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function cancelEdit() {
+    editIdx = null;
+    document.getElementById('formTitle').textContent = '添加链接';
+    ['fName', 'fUrl', 'fDesc', 'fMark', 'fNewCat'].forEach(function (id) { document.getElementById(id).value = ''; });
+    document.getElementById('fSave').textContent = '添加到列表';
+    document.getElementById('fCancel').style.display = 'none';
+  }
+  document.getElementById('fCancel').addEventListener('click', cancelEdit);
+  document.getElementById('fColors').addEventListener('click', function (e) {
+    var c = e.target.getAttribute && e.target.getAttribute('data-c');
+    if (c) { curColor = c; renderColors(); }
+  });
+
+  document.getElementById('fSave').addEventListener('click', function () {
+    var name = document.getElementById('fName').value.trim();
+    var url = document.getElementById('fUrl').value.trim();
+    if (!name) { alert('先填名称'); return; }
+    if (!url) { alert('先填网址'); return; }
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    var link = {
+      name: name, url: url,
+      desc: document.getElementById('fDesc').value.trim(),
+      mark: document.getElementById('fMark').value.trim(),
+      color: curColor
+    };
+    var newCat = document.getElementById('fNewCat').value.trim();
+    var target;
+    if (newCat) {
+      data.categories.push({ name: newCat, links: [] });
+      target = data.categories.length - 1;
+    } else {
+      target = parseInt(document.getElementById('fCat').value || '0', 10);
+    }
+    if (editIdx) {
+      var old = editIdx;
+      if (target === old[0]) {
+        data.categories[target].links[old[1]] = link;
+      } else {
+        data.categories[old[0]].links.splice(old[1], 1);
+        data.categories[target].links.push(link);
+      }
+    } else {
+      if (!data.categories.length) { alert('先建一个分类'); return; }
+      data.categories[target].links.push(link);
+    }
+    cancelEdit();
+    render();
+    document.getElementById('saveMsg').textContent = '已改好（还没保存到网站，记得点「保存到网站」）';
+    document.getElementById('saveMsg').style.color = '#b3541e';
+  });
+
+  // 保存到网站：通过 GitHub API 提交 links.json
+  function b64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+  document.getElementById('fTokenSave').addEventListener('click', function () {
+    var t = document.getElementById('fToken').value.trim();
+    if (!t) { alert('先粘贴令牌'); return; }
+    localStorage.setItem('nav_token', t);
+    document.getElementById('tokenRow').style.display = 'none';
+    document.getElementById('saveMsg').textContent = '令牌已保存，再点一次「保存到网站」';
+    document.getElementById('saveMsg').style.color = '#2b8a3e';
+  });
+  document.getElementById('saveSite').addEventListener('click', function () {
+    var token = localStorage.getItem('nav_token');
+    var msg = document.getElementById('saveMsg');
+    if (!token) {
+      document.getElementById('tokenRow').style.display = 'flex';
+      msg.textContent = '第一次保存需要粘贴一次 GitHub 令牌（只存在你浏览器里）';
+      msg.style.color = '#b3541e';
+      return;
+    }
+    msg.textContent = '正在保存…'; msg.style.color = '#7a6a52';
+    var headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' };
+    fetch('https://api.github.com/repos/' + REPO + '/contents/links.json', { headers: headers })
+      .then(function (r) { if (!r.ok) throw new Error('读取仓库失败（' + r.status + '），令牌可能不对或没权限'); return r.json(); })
+      .then(function (file) {
+        return fetch('https://api.github.com/repos/' + REPO + '/contents/links.json', {
+          method: 'PUT', headers: headers,
+          body: JSON.stringify({ message: 'Update nav links from page editor', content: b64(JSON.stringify(data, null, 2)), sha: file.sha, branch: 'main' })
+        });
+      })
+      .then(function (r) { if (!r.ok) throw new Error('保存失败（' + r.status + '）'); return r.json(); })
+      .then(function () {
+        msg.textContent = '已保存到网站，约 1 分钟后刷新就能看到新样子';
+        msg.style.color = '#2b8a3e';
+      })
+      .catch(function (err) {
+        msg.textContent = err.message + '。如果令牌过期，点编辑重新粘贴一个。';
+        msg.style.color = '#c0392b';
+        if (/401|403/.test(err.message)) { localStorage.removeItem('nav_token'); document.getElementById('tokenRow').style.display = 'flex'; }
+      });
+  });
 </script>
 </body>
 </html>
