@@ -69,6 +69,13 @@
   </header>
 
   <div class="search">
+    <div class="engines" id="engines">
+      <button data-url="https://www.baidu.com/s?wd=" class="on">百度</button>
+      <button data-url="https://www.google.com/search?q=">Google</button>
+      <button data-url="https://www.bing.com/search?q=">Bing</button>
+      <button data-url="https://search.bilibili.com/all?keyword=">哔哩哔哩</button>
+      <button data-url="https://www.zhihu.com/search?type=content&q=">知乎</button>
+    </div>
     <div class="bar">
       <input id="q" type="text" placeholder="输入关键词，回车搜索" autocomplete="off">
       <button id="go">搜索</button>
@@ -160,8 +167,16 @@
   fetch('links.json').then(function (r) { return r.json(); }).then(function (j) { data = j; render(); renderColors(); })
     .catch(function () { document.getElementById('cats').innerHTML = '<p style="text-align:center;color:#c0392b;margin-top:40px">链接数据加载失败，请刷新重试。</p>'; });
 
-  // 搜索（固定百度）
+  // 搜索
   var engine = 'https://www.baidu.com/s?wd=';
+  document.getElementById('engines').addEventListener('click', function (e) {
+    if (e.target.tagName !== 'BUTTON') return;
+    var btns = this.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+    e.target.classList.add('on');
+    engine = e.target.getAttribute('data-url');
+    document.getElementById('q').focus();
+  });
   function go() {
     var v = document.getElementById('q').value.trim();
     if (v) window.open(engine + encodeURIComponent(v), '_blank');
