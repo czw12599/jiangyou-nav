@@ -55,6 +55,13 @@
           "desc": "",
           "mark": "",
           "color": "#e8762d"
+        },
+        {
+          "name": "哔哩哔哩",
+          "url": "https://www.bilibili.com/",
+          "desc": "",
+          "mark": "",
+          "color": "#e8762d"
         }
       ],
       "name": "视频娱乐"
