@@ -101,10 +101,6 @@
       <button class="ghost" id="fCancel" style="display:none">取消修改</button>
     </div>
     <div class="hint">先在这里把要改的都改好，最后点页面下方的「保存到网站」才真正生效。</div>
-    <div id="tokenRow">
-      <input type="password" id="fToken" placeholder="粘贴 GitHub 令牌（只保存在你这个浏览器里）">
-      <button id="fTokenSave">保存令牌</button>
-    </div>
   </div>
 
   <main id="cats"></main>
@@ -112,6 +108,10 @@
   <div id="saveBar">
     <button id="saveSite">保存到网站</button>
     <span id="saveMsg"></span>
+  </div>
+  <div id="tokenRow">
+    <input type="password" id="fToken" placeholder="粘贴 GitHub 令牌（只保存在你这个浏览器里）">
+    <button id="fTokenSave">保存令牌</button>
   </div>
 
   <footer>© 2026 <a href="https://blog.dbyy.ccwu.cc">酱油大叔</a> · 酱油导航</footer>
@@ -296,7 +296,9 @@
     var token = localStorage.getItem('nav_token');
     var msg = document.getElementById('saveMsg');
     if (!token) {
-      document.getElementById('tokenRow').style.display = 'flex';
+      var tr = document.getElementById('tokenRow');
+      tr.style.display = 'flex';
+      tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
       msg.textContent = '第一次保存需要粘贴一次 GitHub 令牌（只存在你浏览器里）';
       msg.style.color = '#b3541e';
       return;
@@ -319,7 +321,7 @@
       .catch(function (err) {
         msg.textContent = err.message + '。如果令牌过期，点编辑重新粘贴一个。';
         msg.style.color = '#c0392b';
-        if (/401|403/.test(err.message)) { localStorage.removeItem('nav_token'); document.getElementById('tokenRow').style.display = 'flex'; }
+        if (/401|403/.test(err.message)) { localStorage.removeItem('nav_token'); var tr2 = document.getElementById('tokenRow'); tr2.style.display = 'flex'; tr2.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       });
   });
 </script>
