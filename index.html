@@ -135,7 +135,7 @@
       html += '</h2><div class="grid">';
       cat.links.forEach(function (l, li) {
         var mark = l.mark || (l.name ? l.name.charAt(0) : '?');
-        html += '<a class="card" href="' + esc(l.url) + '" data-ci="' + ci + '" data-li="' + li + '">'
+        html += '<a class="card" href="' + esc(l.url) + '" target="_blank" rel="noopener" data-ci="' + ci + '" data-li="' + li + '">'
           + '<div class="tile" style="background:' + esc(l.color || '#e8762d') + '">' + esc(mark) + '</div>'
           + '<div><b>' + esc(l.name) + '</b><span>' + esc(l.desc || '') + '</span></div>'
           + '<span class="ops"><button data-act="edit">改</button><button data-act="del" class="del">删</button></span></a>';
