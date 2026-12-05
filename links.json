@@ -132,15 +132,7 @@
     },
     {
       "name": "搜索",
-      "links": [
-        {
-          "name": "百度",
-          "url": "https://www.baidu.com",
-          "desc": "搜索",
-          "mark": "百",
-          "color": "#fb7299"
-        }
-      ]
+      "links": []
     }
   ]
 }
