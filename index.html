@@ -136,7 +136,7 @@
       html += '</h2><div class="grid">';
       cat.links.forEach(function (l, li) {
         var mark = l.mark || (l.name ? l.name.charAt(0) : '?');
-        var fav = '<img class="fav" alt="" src="/icon?url=' + encodeURIComponent(l.url) + '" onload="this.style.background=\'#fff\';this.style.opacity=1" onerror="this.remove()">';
+        var fav = '<img class="fav" alt="" src="/icon?url=' + encodeURIComponent(l.url) + '" onload="this.style.opacity=1" onerror="this.remove()">';
         html += '<a class="card" href="' + esc(l.url) + '" target="_blank" rel="noopener" data-ci="' + ci + '" data-li="' + li + '">'
           + '<div class="tile" style="background:' + esc(l.color || '#e8762d') + '">' + esc(mark) + fav + '</div>'
           + '<div><b>' + esc(l.name) + '</b><span>' + esc(l.desc || '') + '</span></div>'
