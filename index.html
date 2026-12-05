@@ -127,6 +127,18 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  // 图标加载失败时的接力：先走服务端抓取（/icon），抓不到再由浏览器直连目标站取
+  // （有些站如 B站会拦截机房 IP 的服务端请求，但不拦用户自己的浏览器）
+  function favErr(img) {
+    var step = parseInt(img.getAttribute('data-step') || '0', 10);
+    var origin = '';
+    try { origin = new URL(img.getAttribute('data-url')).origin; } catch (e) { origin = ''; }
+    if (!origin) { img.remove(); return; }
+    if (step === 0) { img.setAttribute('data-step', '1'); img.src = origin + '/favicon.ico'; }
+    else if (step === 1) { img.setAttribute('data-step', '2'); img.src = origin + '/apple-touch-icon.png'; }
+    else { img.remove(); }
+  }
+
   function render() {
     var main = document.getElementById('cats');
     var html = '';
@@ -136,7 +148,7 @@
       html += '</h2><div class="grid">';
       cat.links.forEach(function (l, li) {
         var mark = l.mark || (l.name ? l.name.charAt(0) : '?');
-        var fav = '<img class="fav" alt="" src="/icon?url=' + encodeURIComponent(l.url) + '" onload="this.style.opacity=1" onerror="this.remove()">';
+        var fav = '<img class="fav" alt="" src="/icon?url=' + encodeURIComponent(l.url) + '" data-url="' + esc(l.url) + '" data-step="0" onload="this.style.opacity=1" onerror="favErr(this)">';
         html += '<a class="card" href="' + esc(l.url) + '" target="_blank" rel="noopener" data-ci="' + ci + '" data-li="' + li + '">'
           + '<div class="tile" style="background:' + esc(l.color || '#e8762d') + '">' + esc(mark) + fav + '</div>'
           + '<div><b>' + esc(l.name) + '</b><span>' + esc(l.desc || '') + '</span></div>'
