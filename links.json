@@ -74,6 +74,13 @@
           "mark": "C",
           "name": "ChatGPT",
           "url": "https://chatgpt.com"
+        },
+        {
+          "name": "Muse",
+          "url": "https://muse.ai",
+          "desc": "",
+          "mark": "",
+          "color": "#e8762d"
         }
       ],
       "name": "AI 工具"
