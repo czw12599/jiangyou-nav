@@ -121,13 +121,6 @@
           "url": "https://www.zhihu.com"
         },
         {
-          "color": "#e6162d",
-          "desc": "热点 · 资讯",
-          "mark": "微",
-          "name": "微博",
-          "url": "https://weibo.com"
-        },
-        {
           "color": "#334155",
           "desc": "程序员社区",
           "mark": "V",
