@@ -48,6 +48,13 @@
           "mark": "抖",
           "name": "抖音",
           "url": "https://www.douyin.com"
+        },
+        {
+          "name": "JAV",
+          "url": "https://supjav.com/zh",
+          "desc": "",
+          "mark": "",
+          "color": "#e8762d"
         }
       ],
       "name": "视频娱乐"
