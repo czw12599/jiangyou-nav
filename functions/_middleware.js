@@ -13,3 +13,4 @@ export async function onRequest(context) {
     headers: { "WWW-Authenticate": 'Basic realm="Jiangyou Nav", charset="UTF-8"' },
   });
 }
+
