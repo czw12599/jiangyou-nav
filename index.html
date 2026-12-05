@@ -28,7 +28,8 @@
   .card { position: relative; display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #eee1cb; border-radius: 14px; padding: 14px 16px; text-decoration: none; color: inherit; transition: transform .12s, box-shadow .12s; }
   .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(120, 84, 30, .12); }
   body.editing .card:hover { transform: none; box-shadow: none; }
-  .tile { flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #fff; }
+  .tile { flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #fff; position: relative; overflow: hidden; }
+  .tile img.fav { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 7px; box-sizing: border-box; opacity: 0; transition: opacity .2s; }
   .card b { display: block; font-size: 16px; margin-bottom: 2px; }
   .card span { display: block; font-size: 13px; color: #97835f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card .ops { position: absolute; top: 6px; right: 8px; display: none; gap: 6px; }
@@ -89,7 +90,7 @@
     </div>
     <div class="row">
       <input type="text" id="fDesc" class="grow" placeholder="一句话简介（可不填）">
-      <input type="text" id="fMark" placeholder="图标字（1个字，可不填）" style="width:170px">
+      <input type="text" id="fMark" placeholder="备用字（网站图标自动抓取，抓不到才用它）" style="width:170px">
     </div>
     <div class="row">
       <select id="fCat"></select>
@@ -100,7 +101,7 @@
       <button class="act" id="fSave">添加到列表</button>
       <button class="ghost" id="fCancel" style="display:none">取消修改</button>
     </div>
-    <div class="hint">先在这里把要改的都改好，最后点页面下方的「保存到网站」才真正生效。</div>
+    <div class="hint">卡片图标会自动抓取网站自己的图标，不用管；抓不到时才显示你填的备用字。改完点页面下方的「保存到网站」才真正生效。</div>
   </div>
 
   <main id="cats"></main>
@@ -135,8 +136,11 @@
       html += '</h2><div class="grid">';
       cat.links.forEach(function (l, li) {
         var mark = l.mark || (l.name ? l.name.charAt(0) : '?');
+        var host = '';
+        try { host = new URL(l.url).hostname; } catch (e) { host = ''; }
+        var fav = host ? '<img class="fav" alt="" src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=64" onload="this.style.background=\'#fff\';this.style.opacity=1" onerror="this.remove()">' : '';
         html += '<a class="card" href="' + esc(l.url) + '" target="_blank" rel="noopener" data-ci="' + ci + '" data-li="' + li + '">'
-          + '<div class="tile" style="background:' + esc(l.color || '#e8762d') + '">' + esc(mark) + '</div>'
+          + '<div class="tile" style="background:' + esc(l.color || '#e8762d') + '">' + esc(mark) + fav + '</div>'
           + '<div><b>' + esc(l.name) + '</b><span>' + esc(l.desc || '') + '</span></div>'
           + '<span class="ops"><button data-act="edit">改</button><button data-act="del" class="del">删</button></span></a>';
       });
