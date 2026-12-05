@@ -48,13 +48,6 @@
           "mark": "抖",
           "name": "抖音",
           "url": "https://www.douyin.com"
-        },
-        {
-          "color": "#ff4906",
-          "desc": "短视频 · 直播",
-          "mark": "快",
-          "name": "快手",
-          "url": "https://www.kuaishou.com"
         }
       ],
       "name": "视频娱乐"
@@ -81,13 +74,6 @@
           "mark": "C",
           "name": "ChatGPT",
           "url": "https://chatgpt.com"
-        },
-        {
-          "color": "#2e6ff2",
-          "desc": "字节的 AI 助手",
-          "mark": "豆",
-          "name": "豆包",
-          "url": "https://www.doubao.com"
         }
       ],
       "name": "AI 工具"
