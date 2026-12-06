@@ -62,6 +62,13 @@
           "desc": "",
           "mark": "",
           "color": "#fb7299"
+        },
+        {
+          "name": "SUPJAV",
+          "url": "https://supjav.com",
+          "desc": "",
+          "mark": "",
+          "color": "#ff0000"
         }
       ],
       "name": "视频娱乐"
